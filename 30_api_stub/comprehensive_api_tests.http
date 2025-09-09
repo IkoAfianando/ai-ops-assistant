@@ -1,0 +1,305 @@
+### AI Ops Assistant API - Comprehensive Test Suite
+### Base URL: http://localhost:8000
+
+### =============================================================================
+### 1. SYSTEM HEALTH & INFO
+### =============================================================================
+
+### Health Check
+GET http://localhost:8000/health
+
+### Root Endpoint
+GET http://localhost:8000/
+
+### Available Filters
+GET http://localhost:8000/filters
+
+### =============================================================================
+### 2. BASIC OPERATOR MODE QUERIES (Concise Answers)
+### =============================================================================
+
+### Basic Parameter Query - 24-inch Pipe
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What's today's welding parameter for 24-inch pipe in Seguin?",
+  "mode": "operator"
+}
+
+### Equipment Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What welding equipment is available for radial press operations?",
+  "mode": "operator"
+}
+
+### Facility Information
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What are the production hours for Gunter facility?",
+  "mode": "operator"
+}
+
+### Production Rate Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What's the current target rate for rubber gasket production?",
+  "mode": "operator"
+}
+
+### =============================================================================
+### 3. GROUNDED MODE QUERIES (Detailed with Sources)
+### =============================================================================
+
+### Grounded Parameter Query - 48-inch Pipe
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Show production parameters for 48-inch pipe at Conroe",
+  "mode": "grounded",
+  "top_k": 3
+}
+
+### Grounded SOP Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Standard operating procedure for 60-inch pipe welding",
+  "mode": "grounded",
+  "filters": {
+    "pipe_size_in": 60,
+    "type": "sop"
+  }
+}
+
+### Grounded Multi-Location Comparison
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Compare production parameters for 48-inch pipes across all facilities",
+  "mode": "grounded",
+  "top_k": 10
+}
+
+### =============================================================================
+### 4. FILTERED QUERIES
+### =============================================================================
+
+### Query with Location Filter
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Show me all welding parameters for Conroe facility",
+  "filters": {
+    "location": "Conroe",
+    "type": "param"
+  },
+  "top_k": 5
+}
+
+### Query with Pipe Size Filter
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What are the parameters for 30-inch pipes?",
+  "filters": {
+    "pipe_size_in": 30
+  },
+  "mode": "operator"
+}
+
+### Query with Type Filter
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "List all machine equipment",
+  "filters": {
+    "type": "machine"
+  },
+  "top_k": 10
+}
+
+### Query with Tags Filter
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Find all welding related information",
+  "filters": {
+    "tags": ["welding"]
+  }
+}
+
+### Query with Multiple Filters
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Welding parameters for large pipes",
+  "filters": {
+    "pipe_size_in": [48, 60],
+    "type": "param",
+    "tags": ["welding"]
+  },
+  "mode": "grounded"
+}
+
+### =============================================================================
+### 5. DATE VALIDATION QUERIES
+### =============================================================================
+
+### Current Valid Data Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What's the current target rate for rubber gasket production?",
+  "filters": {
+    "tags": ["rubber_gasket"],
+    "valid_today": true
+  }
+}
+
+### Historical Data Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What were the parameters for 48-inch pipes last year?",
+  "filters": {
+    "pipe_size_in": 48,
+    "valid_from": "2023-01-01",
+    "valid_to": "2023-12-31"
+  }
+}
+
+### =============================================================================
+### 6. EDGE CASES & ERROR HANDLING
+### =============================================================================
+
+### No Results Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What are the parameters for 100-inch pipes?",
+  "mode": "operator"
+}
+
+### Missing Data Query (should show placeholder handling)
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What's the welding voltage for 30-inch steel pipe?",
+  "mode": "grounded"
+}
+
+### Vague Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Tell me about manufacturing",
+  "mode": "operator"
+}
+
+### Empty Question
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "",
+  "mode": "operator"
+}
+
+### =============================================================================
+### 7. PERFORMANCE & LOAD TESTING
+### =============================================================================
+
+### High Top-K Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Show all pipe parameters",
+  "top_k": 50,
+  "mode": "grounded"
+}
+
+### Minimal Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "pipes"
+}
+
+### =============================================================================
+### 8. BATCH TESTING (Run multiple queries)
+### =============================================================================
+
+### Batch 1: Basic Operations
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Basic welding parameters",
+  "mode": "operator",
+  "top_k": 3
+}
+
+###
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Equipment list",
+  "filters": {
+    "type": "machine"
+  }
+}
+
+###
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Facility locations",
+  "filters": {
+    "type": "location"
+  }
+}
+
+### =============================================================================
+### 9. MONITORING & DEBUG QUERIES
+### =============================================================================
+
+### System Status Check
+GET http://localhost:8000/health
+
+### Filter Inventory Check
+GET http://localhost:8000/filters
+
+### =============================================================================
+### INSTRUCTIONS:
+### 1. Start the API server first: python app.py
+### 2. Run queries from top to bottom for systematic testing
+### 3. Use VS Code REST Client extension or similar tool
+### 4. Check response times and error handling
+### 5. Verify source attribution in grounded mode
+### =============================================================================</content>
+<parameter name="filePath">/home/ikoafian/COMPANY/ieko-media/metabase-setup/research/ai-ops-assistant/30_api_stub/comprehensive_api_tests.http

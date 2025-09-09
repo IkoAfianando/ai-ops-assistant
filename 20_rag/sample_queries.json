@@ -1,0 +1,43 @@
+[
+  {
+    "query": "What's today's welding parameter for 15-inch pipe in Conroe?",
+    "expected_filters": {
+      "pipe_size_in": 15,
+      "location": "Conroe",
+      "type": "param"
+    }
+  },
+  {
+    "query": "Show me production parameters for Conroe facility",
+    "expected_filters": {
+      "location": "Conroe",
+      "type": [
+        "param",
+        "location"
+      ]
+    }
+  },
+  {
+    "query": "Show me production parameters for Gunter facility",
+    "expected_filters": {
+      "location": "Gunter",
+      "type": [
+        "param",
+        "location"
+      ]
+    }
+  },
+  {
+    "query": "What welding equipment is available for radial press operations?",
+    "expected_filters": {
+      "tags": [
+        "radial_press",
+        "welding"
+      ],
+      "type": [
+        "machine",
+        "param"
+      ]
+    }
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "total_records": 8742,
+  "record_types": [
+    "machine",
+    "location",
+    "sop",
+    "param"
+  ],
+  "locations": [
+    "Conroe",
+    "Gunter",
+    "Seguin"
+  ],
+  "pipe_sizes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    16,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33,
+    36,
+    42,
+    48,
+    54,
+    60,
+    66,
+    72,
+    78,
+    84,
+    90,
+    96
+  ],
+  "build_timestamp": "null",
+  "kb_source": "/home/ikoafian/COMPANY/ieko-media/metabase-setup/research/ai-ops-assistant/10_knowledge/kb_normalized.jsonl"
+}

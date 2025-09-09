@@ -1,0 +1,16 @@
+query,expected_type,expected_location,expected_pipe_size,difficulty,category
+"What's today's welding parameter for 24-inch pipe in Seguin?",param,Seguin,24,medium,operational_query
+"Show valid parameter window for 16-inch pipe in Conroe.",param,Conroe,16,medium,date_validation
+"If two SOP versions conflict, which applies today?",sop,any,any,hard,version_conflict
+"What production rate should I use for 48-inch gaskets at Gunter?",param,Gunter,48,easy,production_rate
+"List all welding equipment available at Conroe facility",machine,Conroe,any,easy,equipment_list
+"What's the process time for 60-inch pipe shared configuration?",param,any,60,medium,process_timing
+"Show me the SOP for radial press setup at Seguin",sop,Seguin,any,medium,equipment_sop
+"What are the weight specifications for 30-inch parts?",param,any,30,easy,material_specs
+"Is there a quality verification requirement for 72-inch pipes?",param,any,72,medium,quality_requirements
+"What's the production schedule for Gunter facility?",location,Gunter,any,easy,facility_info
+"How do I set up shared vs standard configuration?",sop,any,any,hard,process_procedure
+"What welding parameters apply to rubber gasket production?",param,any,any,medium,material_specific
+"Show current valid SOPs for all pipe sizes at Conroe",sop,Conroe,any,hard,bulk_validation
+"What's the target rate for steel band operations?",param,any,any,medium,material_specific
+"List placeholder assumptions in the knowledge base",meta,any,any,hard,system_metadata

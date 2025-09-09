@@ -1,0 +1,227 @@
+{
+  "collections": {
+    "parts": {
+      "collection_purpose": "Part specifications with manufacturing parameters",
+      "key_fields": {
+        "name": {
+          "type": "string",
+          "semantic": "part_name",
+          "description": "Part identifier with pipe size (e.g., '48x8 CL3 Rubber Gasket')",
+          "pipe_size_extraction": "first number in name (e.g., 48 from '48x8')"
+        },
+        "partId": {
+          "type": "string", 
+          "semantic": "part_code",
+          "description": "Short part identifier (e.g., '83G48', '85JT48')"
+        },
+        "locationId": {
+          "type": "ObjectId",
+          "semantic": "manufacturing_location",
+          "description": "Reference to location where part is manufactured"
+        },
+        "machineClassId": {
+          "type": "ObjectId",
+          "semantic": "required_equipment_type", 
+          "description": "Type of equipment needed for manufacturing"
+        },
+        "time": {
+          "type": "number",
+          "semantic": "standard_process_time_minutes",
+          "description": "Standard manufacturing time in minutes"
+        },
+        "targetRate": {
+          "type": "number",
+          "semantic": "production_rate_per_hour", 
+          "description": "Target production rate (parts per hour)"
+        },
+        "shared": {
+          "type": "object",
+          "semantic": "shared_process_parameters",
+          "description": "Process parameters for shared/standard configuration",
+          "fields": {
+            "time": "shared_process_time_minutes",
+            "targetRate": "shared_production_rate_per_hour"
+          }
+        },
+        "tons": {
+          "type": "number",
+          "semantic": "material_weight_tons",
+          "description": "Material weight in tons"
+        },
+        "pounds": {
+          "type": "number", 
+          "semantic": "material_weight_pounds",
+          "description": "Material weight in pounds"
+        },
+        "finishGoodWeightTons": {
+          "type": "number",
+          "semantic": "finished_product_weight_tons",
+          "description": "Final product weight in tons"
+        },
+        "verified": {
+          "type": "boolean",
+          "semantic": "quality_verified",
+          "description": "Quality verification status"
+        }
+      }
+    },
+    "machines": {
+      "collection_purpose": "Manufacturing equipment definitions",
+      "key_fields": {
+        "name": {
+          "type": "string",
+          "semantic": "machine_identifier",
+          "description": "Machine name/number (e.g., '1225-1', 'Variant 4000')"
+        },
+        "machineClassId": {
+          "type": "ObjectId", 
+          "semantic": "equipment_type",
+          "description": "Classification of machine type"
+        },
+        "locationId": {
+          "type": "ObjectId",
+          "semantic": "machine_location", 
+          "description": "Physical location of machine"
+        },
+        "description": {
+          "type": "string",
+          "semantic": "machine_description",
+          "description": "Additional machine details"
+        }
+      }
+    },
+    "locations": {
+      "collection_purpose": "Manufacturing facility locations",
+      "key_fields": {
+        "name": {
+          "type": "string",
+          "semantic": "facility_name",
+          "description": "Location name (Seguin, Conroe, Gunter)",
+          "values": ["Seguin", "Conroe", "Gunter"]
+        },
+        "productionTime": {
+          "type": "number",
+          "semantic": "daily_production_hours",
+          "description": "Hours of production per day"
+        },
+        "timeZone": {
+          "type": "string",
+          "semantic": "facility_timezone",
+          "description": "Timezone for facility operations"
+        }
+      }
+    },
+    "machineclasses": {
+      "collection_purpose": "Equipment type classifications",
+      "key_fields": {
+        "name": {
+          "type": "string",
+          "semantic": "equipment_class_name", 
+          "description": "Type of manufacturing equipment",
+          "values": ["Radial Press", "Variant", "Steel", "Fittings", "Stationary"]
+        },
+        "rowNumber": {
+          "type": "number",
+          "semantic": "display_order",
+          "description": "Display ordering for equipment types"
+        }
+      }
+    },
+    "jobs": {
+      "collection_purpose": "Manufacturing job orders",
+      "key_fields": {
+        "name": {
+          "type": "string", 
+          "semantic": "job_name",
+          "description": "Job identifier, often includes part name"
+        },
+        "partId": {
+          "type": "ObjectId",
+          "semantic": "manufactured_part",
+          "description": "Reference to part being manufactured"
+        },
+        "locationId": {
+          "type": "ObjectId",
+          "semantic": "job_location",
+          "description": "Where job is being executed"
+        },
+        "priorityStatus": {
+          "type": "string", 
+          "semantic": "job_priority",
+          "description": "Priority level (High, Medium, Low)"
+        },
+        "status": {
+          "type": "string",
+          "semantic": "job_status", 
+          "description": "Current status (Active, Completed, etc.)"
+        },
+        "isStock": {
+          "type": "boolean",
+          "semantic": "stock_production",
+          "description": "Whether this is stock vs custom production"
+        }
+      }
+    }
+  },
+  "semantic_mappings": {
+    "pipe_size_extraction": {
+      "description": "Extract pipe diameter from part names",
+      "pattern": "^(\\d+)x\\d+",
+      "examples": {
+        "48x8 CL3 Rubber Gasket": "48",
+        "60x8CL4T&GRCPJack&Borew/steelband": "60", 
+        "15x8CL5UniversalRG/T&GRCP": "15"
+      }
+    },
+    "location_mapping": {
+      "64d5814fb996589a945a6402": "Seguin",
+      "64d5816bb996589a945a6405": "Conroe", 
+      "64d5817bb996589a945a6408": "Gunter"
+    },
+    "machineclass_mapping": {
+      "64d582170701ed251a116e9d": "Radial Press",
+      "64d5822e0701ed251a116ea0": "Variant",
+      "64d582cb0701ed251a116eac": "Steel",
+      "64d582df0701ed251a116eaf": "Fittings"
+    }
+  },
+  "operational_queries": {
+    "welding_parameters_query": {
+      "description": "What's today's welding parameter for 24-inch pipe in Seguin?",
+      "required_fields": ["parts.name", "parts.locationId", "parts.time", "parts.targetRate"],
+      "filters": [
+        "pipe_size = 24",
+        "location = Seguin", 
+        "verified = true"
+      ],
+      "placeholder_assumptions": [
+        "No explicit welding voltage/current parameters found",
+        "Using process time + target rate as proxy for process parameters",
+        "Assuming current data is valid for 'today'"
+      ]
+    },
+    "production_rate_query": {
+      "description": "Show production parameters for pipe size X at location Y", 
+      "required_fields": ["parts.name", "parts.targetRate", "parts.time", "parts.shared.targetRate"],
+      "response_fields": [
+        "standard_rate: parts.targetRate",
+        "shared_rate: parts.shared.targetRate", 
+        "process_time: parts.time minutes"
+      ]
+    }
+  },
+  "data_gaps": {
+    "missing_sop_content": {
+      "description": "No standard operating procedure text found",
+      "placeholder_strategy": "Generate placeholder SOP based on part specifications"
+    },
+    "missing_welding_specs": {
+      "description": "No explicit welding voltage, current, or temperature parameters", 
+      "placeholder_strategy": "Use process time and target rate as operational guidance"
+    },
+    "limited_date_ranges": {
+      "description": "Limited valid_from/valid_to information",
+      "placeholder_strategy": "Assume all current parts are valid for today's operations"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AI Ops Helper Knowledge Base Schema",
+  "description": "Atomic knowledge records for manufacturing operations",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the KB record"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["sop", "param", "policy", "location", "machine", "faq"],
+      "description": "Type of knowledge record"
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable title for the record"
+    },
+    "text": {
+      "type": "string", 
+      "description": "Main content text for retrieval and generation"
+    },
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Semantic tags for categorization and filtering"
+    },
+    "location": {
+      "type": ["string", "null"],
+      "enum": ["Seguin", "Conroe", "Gunter", null],
+      "description": "Manufacturing location (null for global records)"
+    },
+    "pipe_size_in": {
+      "type": ["number", "null"],
+      "description": "Pipe diameter in inches (null if not applicable)"
+    },
+    "machine_id": {
+      "type": ["string", "null"],
+      "description": "Specific machine identifier (null if general)"
+    },
+    "valid_from": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Start of validity period (YYYY-MM-DD, null for always valid)"
+    },
+    "valid_to": {
+      "type": ["string", "null"], 
+      "format": "date",
+      "description": "End of validity period (YYYY-MM-DD, null for indefinite)"
+    },
+    "source": {
+      "type": "string",
+      "description": "Original data source (dump file path or collection name)"
+    },
+    "version": {
+      "type": ["string", "null"],
+      "description": "Version identifier for the source data"
+    }
+  },
+  "required": ["id", "type", "title", "text", "tags", "source"],
+  "additionalProperties": false,
+  
+  "examples": [
+    {
+      "id": "param_radial_press_48in_seguin_001",
+      "type": "param",
+      "title": "48-inch Pipe Radial Press Parameters - Seguin",
+      "text": "Standard manufacturing parameters for 48x8 CL3 Rubber Gasket: Process time 200 minutes, target production rate 18 parts per hour. Shared configuration: 277 minutes process time, 13 parts per hour rate. Material weight: 4.339 tons (8678 pounds). Quality verified configuration.",
+      "tags": ["welding", "48in", "Seguin", "radial_press", "rubber_gasket"],
+      "location": "Seguin", 
+      "pipe_size_in": 48,
+      "machine_id": null,
+      "valid_from": "2024-08-01",
+      "valid_to": null,
+      "source": "dump/apms-today/parts.bson",
+      "version": "2024-08-21"
+    },
+    {
+      "id": "location_seguin_001", 
+      "type": "location",
+      "title": "Seguin Manufacturing Facility Operations",
+      "text": "Seguin facility operates 17 hours of production time daily in America/Chicago timezone. Primary location for radial press operations and rubber gasket manufacturing.",
+      "tags": ["location", "Seguin", "production_schedule", "timezone"],
+      "location": "Seguin",
+      "pipe_size_in": null,
+      "machine_id": null, 
+      "valid_from": "2023-08-01",
+      "valid_to": null,
+      "source": "dump/apms-today/locations.bson",
+      "version": "2024-07-07"
+    },
+    {
+      "id": "machine_radial_press_001",
+      "type": "machine", 
+      "title": "Radial Press Equipment Specifications",
+      "text": "Radial Press machines are the primary equipment class for pipe manufacturing. Suitable for rubber gasket production, pipe fitting manufacture, and standard welding operations. Equipment supports multiple pipe diameter configurations.",
+      "tags": ["machine", "radial_press", "equipment", "welding"],
+      "location": null,
+      "pipe_size_in": null,
+      "machine_id": "radial_press_class",
+      "valid_from": "2023-08-01", 
+      "valid_to": null,
+      "source": "dump/apms-today/machineclasses.bson",
+      "version": "2023-08-11"
+    },
+    {
+      "id": "sop_placeholder_welding_24in_001",
+      "type": "sop",
+      "title": "Standard Operating Procedure: 24-inch Pipe Welding",
+      "text": "PLACEHOLDER SOP: Based on available data, 24-inch pipe operations should reference similar configurations. No explicit welding voltage/current parameters found in source data. Operators should use process timing and target rates as operational guidance. Consult equipment specifications and quality verification requirements.",
+      "tags": ["sop", "welding", "24in", "placeholder"],
+      "location": null,
+      "pipe_size_in": 24,
+      "machine_id": null,
+      "valid_from": "2024-09-09",
+      "valid_to": null, 
+      "source": "generated_placeholder",
+      "version": "placeholder_v1"
+    }
+  ]
+}

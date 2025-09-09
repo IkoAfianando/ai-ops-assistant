@@ -1,0 +1,98 @@
+### AI Ops Assistant API Sample Queries
+
+### 1. Health Check
+GET http://localhost:8000/health
+
+### 2. Available Filters
+GET http://localhost:8000/filters
+
+### 3. Basic Operator Query - 24-inch Pipe Welding
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What's today's welding parameter for 24-inch pipe in Seguin?",
+  "mode": "operator"
+}
+
+### 4. Grounded Query - 48-inch Production Parameters  
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Show production parameters for 48-inch pipe at Conroe",
+  "mode": "grounded",
+  "top_k": 3
+}
+
+### 5. Equipment Query with Filters
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What welding equipment is available for radial press operations?",
+  "filters": {
+    "type": ["machine", "param"],
+    "tags": ["welding", "radial_press"]
+  },
+  "mode": "operator"
+}
+
+### 6. Facility Information Query
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What are the production hours for Gunter facility?",
+  "filters": {
+    "location": "Gunter",
+    "type": "location"
+  }
+}
+
+### 7. SOP Query - Grounded Mode
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Standard operating procedure for 60-inch pipe welding",
+  "mode": "grounded",
+  "filters": {
+    "pipe_size_in": 60,
+    "type": "sop"
+  }
+}
+
+### 8. Production Rate Query with Date Validation
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What's the current target rate for rubber gasket production?",
+  "filters": {
+    "tags": ["rubber_gasket"],
+    "valid_today": true
+  }
+}
+
+### 9. Multi-Location Comparison
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "Compare production parameters for 48-inch pipes across all facilities",
+  "filters": {
+    "pipe_size_in": 48,
+    "type": "param"
+  },
+  "top_k": 10
+}
+
+### 10. Missing Data Query (should show placeholder handling)
+POST http://localhost:8000/qa
+Content-Type: application/json
+
+{
+  "question": "What's the welding voltage for 30-inch steel pipe?",
+  "mode": "grounded"
+}
